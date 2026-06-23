@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gaming Hub Pro</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: white;
+}
+
+/* NAVIGATION */
+nav {
+  display: flex;
+  justify-content: center;
+  background: black;
+  padding: 15px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: gold;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 10px;
+  display: none;
+}
+
+/* TABLE */
+table {
+  width: 90%;
+  margin: 20px auto;
+  border-collapse: collapse;
+}
+
+th {
+  background: #ff9800;
+  padding: 10px;
+}
+
+td {
+  background: rgba(255,255,255,0.2);
+  text-align: center;
+  padding: 10px;
+}
+
+/* SOUND POSITION */
+.sound-box {
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  width: 90%;
+  margin: auto;
+}
+
+.grid img, .grid iframe {
+  width: 100%;
+  height: 220px;
+  border-radius: 10px;
+}
+
+/* INFO */
+.info {
+  width: 85%;
+  margin: auto;
+  text-align: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 10px;
+}
+
+/* FORM */
+form {
+  width: 50%;
+  margin: auto;
+  margin-top: 20px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 5px;
+}
+
+button {
+  background: green;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- POPUP -->
+<div id="popup" class="popup">Welcome to Gaming Hub 🎮🔥</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Games</a></li>
+    <li><a href="#">Videos</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- INFO -->
+<div class="info">
+  <h2>About Gaming Hub</h2>
+  <p>
+    Gaming Hub is a modern platform where you can explore top games, watch gameplay videos,
+    and enjoy gaming content including reviews, tutorials, and entertainment.
+  </p>
+</div>
+
+<!-- TABLE -->
+<h2 style="text-align:center;">Top Games Table</h2>
+
+<table>
+<tr>
+  <th>Game</th>
+  <th>Category</th>
+  <th>Rating</th>
+</tr>
+<tr>
+  <td>FIFA 24</td>
+  <td>Sports</td>
+  <td>9/10</td>
+</tr>
+<tr>
+  <td>Call of Duty</td>
+  <td>Action</td>
+  <td>10/10</td>
+</tr>
+</table>
+
+<!-- 🔊 SOUND UNDER TABLE -->
+<div class="sound-box">
+  <h3>Gaming Sound 🎧</h3>
+  <audio controls>
+    <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<!-- GRID -->
+<h2 style="text-align:center;">Gaming Gallery</h2>
+
+<div class="grid">
+
+<!-- FIXED IMAGE (CONTROLLER IMAGE) -->
+<img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db" alt="controller">
+
+<!-- SECOND IMAGE -->
+<img src="https://img.youtube.com/vi/3VQjLqY0R3Y/maxresdefault.jpg" alt="game">
+
+<!-- VIDEO 1 -->
+<iframe src="https://www.youtube.com/embed/3VQjLqY0R3Y" allowfullscreen></iframe>
+
+<!-- REPLACED VIDEO -->
+<iframe src="https://www.youtube.com/embed/2ePf9rue1Ao" allowfullscreen></iframe>
+
+</div>
+
+<!-- FORM -->
+<h2 style="text-align:center;">Register Now</h2>
+
+<form onsubmit="return validateForm()">
+
+<input type="text" id="name" placeholder="Name">
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="text" id="phone" placeholder="Phone Number">
+
+<select id="gender">
+  <option value="">Select Gender</option>
+  <option>Male</option>
+  <option>Female</option>
+</select>
+
+<button type="submit">Submit</button>
+</form>
+
+<script>
+
+// POPUP
+window.onload = function () {
+  let popup = document.getElementById("popup");
+  popup.style.display = "block";
+
+  setTimeout(() => {
+    popup.style.display = "none";
+  }, 3000);
+};
+
+// FORM VALIDATION
+function validateForm() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let phone = document.getElementById("phone").value;
+  let gender = document.getElementById("gender").value;
+
+  let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (name === "" || phone === "" || gender === "") {
+    alert("Please fill all fields");
+    return false;
+  }
+
+  if (!emailPattern.test(email)) {
+    alert("Invalid email format (example: stacey20@gmail.com)");
+    return false;
+  }
+
+  alert("Welcome to Gaming Hub 🎮 Successfully Registered!");
+  return true;
+}
+</script>
+
+</body>
+</html>
