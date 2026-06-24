@@ -1,248 +1,209 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>Gaming Hub Pro</title>
+    <title>Portfolio Website</title>
 
-<style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
-  color: white;
-}
+    <style>
+        /* Popup Background */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
 
-/* NAVIGATION */
-nav {
-  display: flex;
-  justify-content: center;
-  background: black;
-  padding: 15px;
-}
+            justify-content: center;
+            align-items: center;
+        }
 
-nav ul {
-  list-style: none;
-  display: flex;
-  gap: 30px;
-}
+        /* Popup Content */
+        .popup-content {
+            background: white;
+            width: 400px;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
 
-nav ul li a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-}
+        .popup-content h2 {
+            color: #0077cc;
+        }
 
-/* POPUP */
-.popup {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: gold;
-  color: black;
-  padding: 10px 20px;
-  border-radius: 10px;
-  display: none;
-}
+        .close-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
 
-/* TABLE */
-table {
-  width: 90%;
-  margin: 20px auto;
-  border-collapse: collapse;
-}
+        .close-btn:hover {
+            background: darkred;
+        }
+		
+		       body{
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
 
-th {
-  background: #ff9800;
-  padding: 10px;
-}
+        form{
+            width: 350px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
 
-td {
-  background: rgba(255,255,255,0.2);
-  text-align: center;
-  padding: 10px;
-}
+        input{
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
 
-/* SOUND POSITION */
-.sound-box {
-  text-align: center;
-  margin-top: 10px;
-}
+        button{
+            background-color: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
 
-/* GRID */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  width: 90%;
-  margin: auto;
-}
+        .error{
+            color: red;
+            font-size: 14px;
+        }
 
-.grid img, .grid iframe {
-  width: 100%;
-  height: 220px;
-  border-radius: 10px;
-}
-
-/* INFO */
-.info {
-  width: 85%;
-  margin: auto;
-  text-align: center;
-  padding: 20px;
-  background: rgba(0,0,0,0.4);
-  border-radius: 10px;
-}
-
-/* FORM */
-form {
-  width: 50%;
-  margin: auto;
-  margin-top: 20px;
-}
-
-input, select, button {
-  width: 100%;
-  padding: 10px;
-  margin: 10px 0;
-  border: none;
-  border-radius: 5px;
-}
-
-button {
-  background: green;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-</style>
+        .success{
+            color: green;
+            font-weight: bold;
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- POPUP -->
-<div id="popup" class="popup">Welcome to Gaming Hub 🎮🔥</div>
+<h1>My Portfolio Website</h1>
+<p>Welcome to my website.</p>
 
-<!-- NAVIGATION -->
-<nav>
-  <ul>
-    <li><a href="#">Home</a></li>
-    <li><a href="#">Games</a></li>
-    <li><a href="#">Videos</a></li>
-    <li><a href="#">Contact</a></li>
-  </ul>
-</nav>
 
-<!-- INFO -->
-<div class="info">
-  <h2>About Gaming Hub</h2>
-  <p>
-    Gaming Hub is a modern platform where you can explore top games, watch gameplay videos,
-    and enjoy gaming content including reviews, tutorials, and entertainment.
-  </p>
+<!-- Popup -->
+<div class="popup" id="welcomePopup">
+    <div class="popup-content">
+	    <img src="profile.jpg"
+         width="150">
+        <h2>Welcome!</h2>
+
+        <p>
+            I was in playing call of duty thats why i dint attend class.
+            Explore my projects, skills, and achievements.
+        </p>
+
+        <button class="close-btn" onclick="closePopup()">
+            Close
+        </button>
+    </div>
 </div>
-
-<!-- TABLE -->
-<h2 style="text-align:center;">Top Games Table</h2>
-
-<table>
-<tr>
-  <th>Game</th>
-  <th>Category</th>
-  <th>Rating</th>
-</tr>
-<tr>
-  <td>FIFA 24</td>
-  <td>Sports</td>
-  <td>9/10</td>
-</tr>
-<tr>
-  <td>Call of Duty</td>
-  <td>Action</td>
-  <td>10/10</td>
-</tr>
-</table>
-
-<!-- 🔊 SOUND UNDER TABLE -->
-<div class="sound-box">
-  <h3>Gaming Sound 🎧</h3>
-  <audio controls>
-    <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
-  </audio>
-</div>
-
-<!-- GRID -->
-<h2 style="text-align:center;">Gaming Gallery</h2>
-
-<div class="grid">
-
-<!-- FIXED IMAGE (CONTROLLER IMAGE) -->
-<img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db" alt="controller">
-
-<!-- SECOND IMAGE -->
-<img src="https://img.youtube.com/vi/3VQjLqY0R3Y/maxresdefault.jpg" alt="game">
-
-<!-- VIDEO 1 -->
-<iframe src="https://www.youtube.com/embed/3VQjLqY0R3Y" allowfullscreen></iframe>
-
-<!-- REPLACED VIDEO -->
-<iframe src="https://www.youtube.com/embed/2ePf9rue1Ao" allowfullscreen></iframe>
-
-</div>
-
-<!-- FORM -->
-<h2 style="text-align:center;">Register Now</h2>
+<h2>Student Registration Form</h2>
 
 <form onsubmit="return validateForm()">
 
-<input type="text" id="name" placeholder="Name">
+    <label>Full Name</label>
+    <input type="text" id="name">
 
-<input type="email" id="email" placeholder="Email">
+    <label>Email</label>
+    <input type="email" id="email">
 
-<input type="text" id="phone" placeholder="Phone Number">
+    <label>Phone Number</label>
+    <input type="text" id="phone">
 
-<select id="gender">
-  <option value="">Select Gender</option>
-  <option>Male</option>
-  <option>Female</option>
-</select>
+    <label>Password</label>
+    <input type="password" id="password">
 
-<button type="submit">Submit</button>
+    <p id="message"></p>
+
+    <button type="submit">
+        Register
+    </button>
+
 </form>
 
 <script>
 
-// POPUP
-window.onload = function () {
-  let popup = document.getElementById("popup");
-  popup.style.display = "block";
+window.onload = function() {
+    document.getElementById("welcomePopup").style.display = "flex";
+}
 
-  setTimeout(() => {
-    popup.style.display = "none";
-  }, 3000);
-};
+function closePopup() {
+    document.getElementById("welcomePopup").style.display = "none";
+}
 
-// FORM VALIDATION
-function validateForm() {
-  let name = document.getElementById("name").value;
-  let email = document.getElementById("email").value;
-  let phone = document.getElementById("phone").value;
-  let gender = document.getElementById("gender").value;
 
-  let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  if (name === "" || phone === "" || gender === "") {
-    alert("Please fill all fields");
+
+function validateForm(){
+
+    let name =
+    document.getElementById("name").value;
+
+    let email =
+    document.getElementById("email").value;
+
+    let phone =
+    document.getElementById("phone").value;
+
+    let password =
+    document.getElementById("password").value;
+
+    let message =
+    document.getElementById("message");
+
+    /* Validate Name */
+
+    if(name === ""){
+        message.innerHTML =
+        "Name can't be blank.";
+        message.className = "error";
+        return false;
+    }
+
+    /* Validate Email */
+
+    if(email === ""){
+        message.innerHTML =
+        "Please enter your email.";
+        message.className = "error";
+        return false;
+    }
+
+    /* Validate Phone */
+
+    if(phone === ""){
+        message.innerHTML =
+        "Please enter your phone number.";
+        message.className = "error";
+        return false;
+    }
+
+    /* Validate Password */
+
+    if(password.length < 10){
+        message.innerHTML =
+        "Password must be at least 10 characters.";
+        message.className = "error";
+        return false;
+    }
+
+    message.innerHTML =
+    "Registration Successful!";
+    message.className = "success";
+
     return false;
-  }
 
-  if (!emailPattern.test(email)) {
-    alert("Invalid email format (example: stacey20@gmail.com)");
-    return false;
-  }
-
-  alert("Welcome to Gaming Hub 🎮 Successfully Registered!");
-  return true;
 }
 </script>
 
